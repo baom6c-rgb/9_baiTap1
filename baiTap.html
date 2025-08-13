@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tính chỉ số BMI</title>
+</head>
+<body>
+<h2>Tính chỉ số cân nặng</h2>
+<label>Cân nặng (kg): </label>
+<input type="number" id="weight" step="0.1"><br><br>
+
+<label>Chiều cao (m): </label>
+<input type="number" id="height" step="0.01"><br><br>
+
+<button onclick="tinhBMI()">Kiểm tra</button>
+
+<p id="result"></p>
+
+<script>
+    function tinhBMI() {
+        let weight = parseFloat(document.getElementById('weight').value);
+        let height = parseFloat(document.getElementById('height').value);
+
+        if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+            document.getElementById('result').innerText = "Vui lòng nhập số hợp lệ!";
+            return;
+        }
+
+        let bmi = weight / (height * height);
+        let ketQua = "";
+
+        if (bmi < 18.5) {
+            ketQua = "Underweight (Gầy)";
+        } else if (bmi < 25.0) {
+            ketQua = "Normal (Bình thường)";
+        } else if (bmi < 30.0) {
+            ketQua = "Overweight (Thừa cân)";
+        } else {
+            ketQua = "Obese (Béo phì)";
+        }
+
+        document.getElementById('result').innerText =
+            "BMI của bạn: " + bmi.toFixed(2) + " - " + ketQua;
+    }
+</script>
+</body>
+</html>
